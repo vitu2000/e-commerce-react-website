@@ -1,6 +1,6 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { AuthContext } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 export default function Auth() {
@@ -9,7 +9,7 @@ export default function Auth() {
 
   const navigate = useNavigate();
 
-  const { user, signUp, logout, login } = useContext(AuthContext);
+  const { user, signUp, login } = useAuth();
   const {
     register,
     handleSubmit,
@@ -17,6 +17,7 @@ export default function Auth() {
   } = useForm();
 
   function onSubmit(data) {
+    setError(null);
     let result;
     if (mode === "signup") {
       result = signUp(data.email, data.password);
@@ -78,7 +79,7 @@ export default function Auth() {
               )}
             </div>
             <button type="submit" className="btn btn-primary btn-large">
-              {mode === "signup" ? "Sign Up" : "Login"}
+              {mode === "Signup" ? "Sign Up" : "Login"}
             </button>
           </form>
           <div className="auth-switch">
